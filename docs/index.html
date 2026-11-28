@@ -511,9 +511,9 @@
           <span>YumiCode</span>
         </a>
         <nav class="nav-links">
-          <a href="#dentro">O que tem dentro</a>
-          <a href="#bypass">Bypass</a>
-          <a href="#baixar">Baixar</a>
+          <a href="#dentro" data-i18n="nav.inside">O que tem dentro</a>
+          <a href="#bypass" data-i18n="nav.bypass">Bypass</a>
+          <a href="#baixar" data-i18n="nav.download">Baixar</a>
           <a href="https://github.com/Ryanabcraft/YumiCode">GitHub</a>
         </nav>
       </div>
@@ -523,9 +523,9 @@
       <div class="hero">
         <div class="wrap hero-grid">
           <div>
-            <span class="eyebrow"><span class="dot"></span> Windows x64 · atualização automática</span>
-            <h1>O OpenCode,<br /><span>com bypass embutido.</span></h1>
-            <p class="lede">
+            <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">Windows x64 · atualização automática</span></span>
+            <h1 data-i18n-html="hero.title">O OpenCode,<br /><span>com bypass embutido.</span></h1>
+            <p class="lede" data-i18n="hero.lede">
               O app completo de desenvolvimento com sessões, terminal, editor e plugins — agora com um túnel
               WARP que roda antes do servidor subir e gira o endereço sem derrubar nada.
             </p>
@@ -534,30 +534,30 @@
                 class="button button-primary"
                 href="https://github.com/Ryanabcraft/YumiCode/releases/latest/download/yumicode-desktop-win-x64.exe"
               >
-                Baixar para Windows
+                <span data-i18n="hero.download">Baixar para Windows</span>
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </a>
-              <a class="button button-ghost" href="#dentro">Ver o que tem dentro</a>
+              <a class="button button-ghost" href="#dentro" data-i18n="hero.inside">Ver o que tem dentro</a>
             </div>
             <p class="meta">
-              versão <code id="version">mais recente</code> · instalador NSIS · <span id="size">~305 MB</span> · <strong id="downloads">—</strong> downloads
+              versão <code id="version">mais recente</code> · instalador NSIS · <span id="size">~305 MB</span> · <strong id="downloads">—</strong> <span data-i18n="hero.downloads">downloads</span>
             </p>
           </div>
 
           <div class="window">
             <div class="window-bar">
               <i></i><i></i><i></i>
-              <span>yumicode — bypass</span>
+              <span data-i18n="window.title">yumicode — bypass</span>
             </div>
             <div class="window-body">
-              <div class="row"><span class="k">servidor</span><span class="v">127.0.0.1:40100</span></div>
-              <div class="row"><span class="k">túnel</span><span class="v ok">carregando tráfego</span></div>
+              <div class="row"><span class="k" data-i18n="window.server">servidor</span><span class="v">127.0.0.1:40100</span></div>
+              <div class="row"><span class="k">túnel</span><span class="v ok" data-i18n="window.carry">carregando tráfego</span></div>
               <div class="row"><span class="k">exit</span><span class="v">WARP 127.0.0.1:40000</span></div>
               <div class="row"><span class="k">egress</span><span class="v warp">2a09:bac5:72a:7af::/64</span></div>
-              <div class="row"><span class="k">sockets antigos</span><span class="v ok">cortados</span></div>
-              <div class="row"><span class="k">service.json</span><span class="v">apontado</span></div>
+              <div class="row"><span class="k">sockets antigos</span><span class="v ok" data-i18n="window.cut">cortados</span></div>
+              <div class="row"><span class="k">service.json</span><span class="v" data-i18n="window.pointing">apontado</span></div>
             </div>
           </div>
         </div>
@@ -566,8 +566,8 @@
       <section id="dentro">
         <div class="wrap">
           <div class="section-head">
-            <h2>O app inteiro, não um invólucro</h2>
-            <p>
+            <h2 data-i18n="inside.title">O app inteiro, não um invólucro</h2>
+            <p data-i18n="inside.desc">
               YumiCode é o OpenCode Desktop de verdade — o mesmo motor, a mesma timeline, o mesmo terminal —
               com a camada de rede que faltava.
             </p>
@@ -576,39 +576,39 @@
           <div class="cards">
             <article class="card">
               <div class="card-icon">◈</div>
-              <h3>Bypass antes do servidor</h3>
-              <p>
+              <h3 data-i18n="c1.title">Bypass antes do servidor</h3>
+              <p data-i18n="c1.desc">
                 O túnel sobe primeiro e prova que carrega tráfego. Só então o <code>service.json</code> aponta
                 para ele. Se não provar, o app volta para direto em vez de travar.
               </p>
             </article>
             <article class="card">
               <div class="card-icon">↻</div>
-              <h3>Rotação que não deixa socket preso</h3>
-              <p>
+              <h3 data-i18n="c2.title">Rotação que não deixa socket preso</h3>
+              <p data-i18n="c2.desc">
                 Ao girar o endereço, todo túnel aberto no endereço antigo é cortado. Sem isso o cliente
                 continua respondendo pelo IP que o gateway acabou de recusar.
               </p>
             </article>
             <article class="card">
               <div class="card-icon">◐</div>
-              <h3>47 temas com prévia</h3>
-              <p>Escolha na primeira execução olhando as cores de verdade, não um nome numa lista.</p>
+              <h3 data-i18n="c3.title">47 temas com prévia</h3>
+              <p data-i18n="c3.desc">Escolha na primeira execução olhando as cores de verdade, não um nome numa lista.</p>
             </article>
             <article class="card">
               <div class="card-icon">文</div>
-              <h3>47 idiomas</h3>
-              <p>Interface, menus nativos e notificações traduzidos, com o nome de cada idioma no próprio idioma.</p>
+              <h3 data-i18n="c4.title">47 idiomas</h3>
+              <p data-i18n="c4.desc">Interface, menus nativos e notificações traduzidos, com o nome de cada idioma no próprio idioma.</p>
             </article>
             <article class="card">
               <div class="card-icon">⌘</div>
-              <h3>Terminal, editor e navegador</h3>
-              <p>Sessões, diffs, LSP, terminal com PTY real e painel de navegador integrado.</p>
+              <h3 data-i18n="c5.title">Terminal, editor e navegador</h3>
+              <p data-i18n="c5.desc">Sessões, diffs, LSP, terminal com PTY real e painel de navegador integrado.</p>
             </article>
             <article class="card">
               <div class="card-icon">↓</div>
-              <h3>Atualização automática</h3>
-              <p>O app checa as releases sozinho e instala a versão mais nova sem você baixar nada de novo.</p>
+              <h3 data-i18n="c6.title">Atualização automática</h3>
+              <p data-i18n="c6.desc">O app checa as releases sozinho e instala a versão mais nova sem você baixar nada de novo.</p>
             </article>
           </div>
         </div>
@@ -617,25 +617,25 @@
       <section id="bypass">
         <div class="wrap">
           <div class="section-head">
-            <h2>Como o tráfego sai</h2>
-            <p>Três saltos, todos em loopback. O servidor nunca fala direto com o WARP.</p>
+            <h2 data-i18n="traffic.title">Como o tráfego sai</h2>
+            <p data-i18n="traffic.desc">Três saltos, todos em loopback. O servidor nunca fala direto com o WARP.</p>
           </div>
 
           <div class="chain">
             <div class="hop">
-              <small>1 · cliente</small>
+              <small data-i18n="hop1.label">1 · cliente</small>
               <strong>127.0.0.1:40100</strong>
-              <p>O servidor aponta para o túnel local, que é estável mesmo quando o exit muda.</p>
+              <p data-i18n="hop1.desc">O servidor aponta para o túnel local, que é estável mesmo quando o exit muda.</p>
             </div>
             <div class="hop">
-              <small>2 · exit</small>
+              <small data-i18n="hop2.label">2 · exit</small>
               <strong>127.0.0.1:40000</strong>
-              <p>O proxy do WARP. É aqui que a chave gira e o endereço IPv6 muda.</p>
+              <p data-i18n="hop2.desc">O proxy do WARP. É aqui que a chave gira e o endereço IPv6 muda.</p>
             </div>
             <div class="hop">
-              <small>3 · rede</small>
+              <small data-i18n="hop3.label">3 · rede</small>
               <strong>WARP</strong>
-              <p>A saída real. O app confere o endereço antes de dizer que o bypass está ligado.</p>
+              <p data-i18n="hop3.desc">A saída real. O app confere o endereço antes de dizer que o bypass está ligado.</p>
             </div>
           </div>
         </div>
@@ -645,18 +645,18 @@
         <div class="wrap">
           <div class="download">
             <div>
-              <h2>Baixe a versão mais recente</h2>
-              <p>
+              <h2 data-i18n="download.title">Baixe a versão mais recente</h2>
+              <p data-i18n="download.desc">
                 Um clique no instalador. As próximas atualizações chegam sozinhas pelo próprio app — este
                 link sempre entrega a última release.
               </p>
-              <p class="platforms">Windows 10/11 · x64 · sem conta, sem chave</p>
+              <p class="platforms" data-i18n="download.platforms">Windows 10/11 · x64 · sem conta, sem chave</p>
             </div>
             <a
               class="button button-primary"
               href="https://github.com/Ryanabcraft/YumiCode/releases/latest/download/yumicode-desktop-win-x64.exe"
             >
-              Baixar instalador
+              <span data-i18n="download.button">Baixar instalador</span>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -668,7 +668,7 @@
 
     <footer>
       <div class="wrap foot">
-        <span>YumiCode — construído sobre o OpenCode.</span>
+        <span data-i18n="footer.text">YumiCode — construído sobre o OpenCode.</span>
         <div class="foot-links">
           <a href="https://github.com/Ryanabcraft/YumiCode/releases">Releases</a>
           <a href="https://github.com/Ryanabcraft/YumiCode">GitHub</a>
@@ -676,6 +676,7 @@
       </div>
     </footer>
 
+    <script src="./i18n.js"></script>
     <script>
       // The download link always points at the newest release; this only labels it.
       fetch("https://api.github.com/repos/Ryanabcraft/YumiCode/releases/latest")
