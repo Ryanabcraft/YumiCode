@@ -704,13 +704,18 @@
                 .reduce((inner, item) => inner + (Number(item.download_count) || 0), 0),
             0,
           );
-          // Compact counts stay readable as the number grows: 999, 1,5k, 10k, 100k, 1,2m, 1b.
-          const scaled = (value, divisor, suffix) => {
-            const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(value / divisor);
-            return `${number}${suffix}`;
-          };
-          document.getElementById("downloads").textContent =
-            total >= 1e9 ? scaled(total, 1e9, "b") : total >= 1e6 ? scaled(total, 1e6, "m") : total >= 1e3 ? scaled(total, 1e3, "k") : String(total);
+          // One scale table, so any magnitude formats itself: 999, 1,5k, 2m, 3b, 4t, 5q.
+          const scales = [
+            [1e15, "q"],
+            [1e12, "t"],
+            [1e9, "b"],
+            [1e6, "m"],
+            [1e3, "k"],
+          ];
+          const scale = scales.find(([floor]) => total >= floor);
+          document.getElementById("downloads").textContent = scale
+            ? `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(total / scale[0])}${scale[1]}`
+            : String(total);
         })
         .catch(() => undefined);
     </script>
