@@ -706,6 +706,8 @@
           );
           // One scale table, so any magnitude formats itself: 999, 1,5k, 2m, 3b, 4t, 5q.
           const scales = [
+            [1e21, "s"],
+            [1e18, "Q"],
             [1e15, "q"],
             [1e12, "t"],
             [1e9, "b"],
