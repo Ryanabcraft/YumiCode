@@ -704,7 +704,13 @@
                 .reduce((inner, item) => inner + (Number(item.download_count) || 0), 0),
             0,
           );
-          document.getElementById("downloads").textContent = new Intl.NumberFormat("pt-BR").format(total);
+          // Compact counts stay readable as the number grows: 999, 1,5k, 10k, 100k, 1,2m.
+          const scaled = (value, divisor, suffix) => {
+            const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(value / divisor);
+            return `${number}${suffix}`;
+          };
+          document.getElementById("downloads").textContent =
+            total >= 1e6 ? scaled(total, 1e6, "m") : total >= 1e3 ? scaled(total, 1e3, "k") : String(total);
         })
         .catch(() => undefined);
     </script>
