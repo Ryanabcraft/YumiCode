@@ -542,7 +542,7 @@
               <a class="button button-ghost" href="#dentro">Ver o que tem dentro</a>
             </div>
             <p class="meta">
-              versão <code id="version">mais recente</code> · instalador NSIS · ~235 MB
+              versão <code id="version">mais recente</code> · instalador NSIS · <span id="size">~305 MB</span>
             </p>
           </div>
 
@@ -683,6 +683,11 @@
         .then((release) => {
           if (!release || !release.tag_name) return;
           document.getElementById("version").textContent = release.tag_name.replace(/^v/, "");
+
+          // The installer's own size, so the label never drifts from what the button downloads.
+          const asset = (release.assets || []).find((item) => item.name === "yumicode-desktop-win-x64.exe");
+          if (!asset || !asset.size) return;
+          document.getElementById("size").textContent = `~${Math.round(asset.size / 1e6)} MB`;
         })
         .catch(() => undefined);
     </script>
