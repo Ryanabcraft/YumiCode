@@ -542,7 +542,7 @@
               <a class="button button-ghost" href="#dentro">Ver o que tem dentro</a>
             </div>
             <p class="meta">
-              versão <code id="version">mais recente</code> · instalador NSIS · <span id="size">~305 MB</span>
+              versão <code id="version">mais recente</code> · instalador NSIS · <span id="size">~305 MB</span> · <strong id="downloads">—</strong> downloads
             </p>
           </div>
 
@@ -688,6 +688,23 @@
           const asset = (release.assets || []).find((item) => item.name === "yumicode-desktop-win-x64.exe");
           if (!asset || !asset.size) return;
           document.getElementById("size").textContent = `~${Math.round(asset.size / 1e6)} MB`;
+        })
+        .catch(() => undefined);
+
+      // GitHub counts each installer download; summing every release gives the site's total.
+      fetch("https://api.github.com/repos/Ryanabcraft/YumiCode/releases?per_page=100")
+        .then((response) => (response.ok ? response.json() : null))
+        .then((releases) => {
+          if (!Array.isArray(releases)) return;
+          const total = releases.reduce(
+            (sum, release) =>
+              sum +
+              (release.assets || [])
+                .filter((item) => item.name === "yumicode-desktop-win-x64.exe")
+                .reduce((inner, item) => inner + (Number(item.download_count) || 0), 0),
+            0,
+          );
+          document.getElementById("downloads").textContent = new Intl.NumberFormat("pt-BR").format(total);
         })
         .catch(() => undefined);
     </script>
