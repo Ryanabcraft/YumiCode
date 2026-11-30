@@ -1,488 +1,119 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Split de sessões — YumiCode</title>
-    <meta
-      name="description"
-      content="Como abrir o split pelo botão da barra de título, escolher a sessão de cada pane, redimensionar a divisória e fechar o split."
-    />
-    <meta name="theme-color" content="#05040a" />
-    <link rel="icon" href="./yumicode-mark.png" type="image/png" />
-    <meta property="og:title" content="Split de sessões — YumiCode" />
-    <meta property="og:description" content="Duas sessões, uma janela: veja como usar o split de sessões." />
-    <meta property="og:image" content="./yumicode-mark.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #05040a;
-        --sky: radial-gradient(70% 55% at 50% 12%, #191733 0%, transparent 70%), linear-gradient(#0c0b17, #05040a);
-        --panel: #0d0c16;
-        --surface: linear-gradient(#ffffff09, #ffffff03);
-        --line: #ffffff14;
-        --line-soft: #ffffff0f;
-        --text: #ffffffe6;
-        --muted: #ffffff8c;
-        --accent: #ffffff;
-        --accent-glow: #beb4ff73;
-        --ok: #00d294;
-        --warn: #ffb224;
-        --radius: 12px;
-        --radius-window: 16px;
-        --radius-panel: 22px;
-        --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-        --mono: "Geist Mono", ui-monospace, monospace;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        background: var(--bg);
-      }
-
-      body {
-        margin: 0;
-        background-color: var(--bg);
-        background-image: var(--sky);
-        background-attachment: fixed;
-        color: var(--text);
-        font-family: var(--sans);
-        font-size: 16px;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: -25%;
-        z-index: 0;
-        pointer-events: none;
-        background:
-          radial-gradient(32% 26% at 22% 16%, #5b46c42b, transparent 70%),
-          radial-gradient(30% 24% at 78% 9%, #8968ff24, transparent 70%);
-        animation: sky-drift 28s ease-in-out infinite alternate;
-      }
-
-      @keyframes sky-drift {
-        from {
-          transform: translate3d(-3%, -1%, 0) scale(1);
-        }
-        to {
-          transform: translate3d(4%, 2%, 0) scale(1.08);
-        }
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      :focus-visible {
-        outline: 2px solid #ffffffd9;
-        outline-offset: 3px;
-        border-radius: 4px;
-      }
-
-      .wrap {
-        width: min(1152px, calc(100% - 48px));
-        margin-inline: auto;
-      }
-
-      header,
-      main,
-      footer {
-        position: relative;
-        z-index: 1;
-      }
-
-      header {
-        position: fixed;
-        top: 0;
-        right: 0;
-        left: 0;
-        z-index: 20;
-        height: 64px;
-        background: transparent;
-        border-bottom: 1px solid transparent;
-        transition: background 300ms ease, border-color 300ms ease;
-      }
-
-      header.scrolled {
-        background: #07060de6;
-        border-bottom-color: var(--line-soft);
-        backdrop-filter: blur(12px);
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        max-width: 1152px;
-        height: 64px;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-      }
-
-      .brand img {
-        width: 26px;
-        height: 26px;
-        border-radius: 7px;
-        filter: brightness(0) invert(1);
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 14px;
-        color: var(--muted);
-      }
-
-      .nav-links a {
-        padding: 7px 12px;
-        border-radius: 999px;
-        transition: background 200ms ease, color 200ms ease;
-      }
-
-      .nav-links a:hover,
-      .nav-links a[aria-current="page"] {
-        color: var(--text);
-      }
-
-      .nav-links a:hover {
-        background: #ffffff0f;
-      }
-
-      .nav-links a[aria-current="page"] {
-        background: #ffffff14;
-      }
-
-      @media (max-width: 860px) {
-        .nav-links {
-          display: none;
-        }
-      }
-
-      .hero {
-        padding: 136px 0 24px;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 5px 12px 5px 8px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: #ffffff08;
-        font: 11px var(--mono);
-        color: var(--muted);
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-      }
-
-      .dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 999px;
-        background: var(--ok);
-        box-shadow: 0 0 0 3px rgba(0, 212, 148, 0.15);
-      }
-
-      h1 {
-        margin: 22px 0 14px;
-        font-size: clamp(2.4rem, 5vw, 3.4rem);
-        line-height: 1.05;
-        letter-spacing: -0.04em;
-        font-weight: 650;
-      }
-
-      .lede {
-        max-width: 62ch;
-        margin: 0;
-        color: var(--muted);
-        font-size: 18px;
-      }
-
-      main {
-        padding-bottom: 72px;
-      }
-
-      section {
-        margin-top: 48px;
-        scroll-margin-top: 80px;
-      }
-
-      h2 {
-        margin: 0 0 16px;
-        font-size: clamp(2.1rem, 4vw, 3rem);
-        letter-spacing: -0.03em;
-        line-height: 1.08;
-        font-weight: 600;
-      }
-
-      .steps {
-        display: grid;
-        gap: 14px;
-      }
-
-      .card {
-        display: grid;
-        grid-template-columns: 44px 1fr;
-        gap: 14px;
-        padding: 20px;
-        border: 1px solid var(--line-soft);
-        border-radius: var(--radius-window);
-        background: var(--surface);
-        box-shadow: inset 0 1px #ffffff0d;
-        transition: border-color 200ms ease, transform 200ms ease;
-      }
-
-      .card:hover {
-        border-color: #ffffff2e;
-        transform: translateY(-2px);
-      }
-
-      .card-icon {
-        display: grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-        background: #ffffff0a;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 15px;
-      }
-
-      .card h3 {
-        margin: 4px 0 8px;
-        font-size: 16px;
-        font-weight: 600;
-      }
-
-      .card p {
-        margin: 0 0 10px;
-        color: var(--muted);
-        font-size: 14.5px;
-      }
-
-      .card p:last-child {
-        margin-bottom: 0;
-      }
-
-      ul {
-        margin: 0;
-        padding-left: 20px;
-        color: var(--muted);
-        font-size: 14.5px;
-      }
-
-      li + li {
-        margin-top: 6px;
-      }
-
-      code {
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--text);
-      }
-
-      footer {
-        padding: 32px 0 48px;
-        border-top: 1px solid var(--line-soft);
-        color: var(--muted);
-        font-size: 13.5px;
-      }
-
-      .foot {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 16px;
-        align-items: center;
-      }
-
-      .foot a:hover {
-        color: var(--text);
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="wrap nav">
-        <a class="brand" href="./index.html">
-          <img src="./yumicode-mark.png" alt="" />
-          <span>YumiCode</span>
-        </a>
-        <nav class="nav-links">
-          <a href="./index.html">Início</a>
-          <a href="./instalar.html">Como instalar</a>
-          <a href="./documentacao.html">Documentação</a>
-          <a href="./split.html" aria-current="page">Split de sessões</a>
-          <a href="https://github.com/Ryanabcraft/YumiCode">GitHub</a>
-        </nav>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split de sessões — YumiCode</title>
+  <meta name="description" content="Como abrir o split pelo botão da barra de título, escolher a sessão de cada pane, redimensionar a divisória e fechar o split.">
+  <link rel="icon" href="./yumicode-mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="split">
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="./yumicode-mark.png" alt="">
+        <span>YumiCode</span>
+      </a>
+      <div class="nav-links">
+        <ul>
+          <li><a href="index.html"><span data-i18n="nav.home">Início</span></a></li>
+          <li><a href="instalar.html"><span data-i18n="nav.install">Como instalar</span></a></li>
+          <li><a href="documentacao.html"><span data-i18n="nav.docs">Documentação</span></a></li>
+          <li><a href="contribuidores.html"><span data-i18n="nav.contributors">Contribuidores</span></a></li>
+          <li><a href="split.html" aria-current="page"><span data-i18n="nav.split">Split / Tutorial</span></a></li>
+        </ul>
       </div>
-    </header>
-
-    <main id="top">
-      <div class="hero">
-        <div class="wrap">
-          <span class="eyebrow"><span class="dot"></span> guia rápido</span>
-          <h1>Split de sessões</h1>
-          <p class="lede">Duas sessões lado a lado na mesma janela. Cada lado tem sua própria sessão, pasta e cabeçalho.</p>
-        </div>
+      <div class="nav-actions">
+        <a class="nav-action" href="https://github.com/Ryanabcraft/YumiCode/releases" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.releases">Releases</span> <span aria-hidden="true">↗</span></a>
       </div>
+    </div>
+  </nav>
 
-      <div class="wrap">
-        <section>
-          <h2>1. Abrir o split</h2>
-          <div class="steps">
-            <div class="card">
-              <div class="card-icon">◫</div>
-              <div>
-                <h3>Botão na barra de título</h3>
-                <p>
-                  O caminho principal é o botão <strong>sempre visível</strong> na barra de título, ao lado dos controles
-                  de aba. O tooltip diz <code>Open in split view</code> quando o split está fechado e
-                  <code>Close split view</code> quando está aberto. Um clique alterna o estado: abre o split fechado e
-                  fecha o aberto. A dica de onboarding também abre o split.
-                </p>
-                <p>
-                  A paleta de comandos (<code>Open in split view</code> / <code>Close split view</code>) e o menu da aba
-                  continuam disponíveis como alternativas.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2>2. Escolher a sessão de cada lado</h2>
-          <div class="steps">
-            <div class="card">
-              <div class="card-icon">⇄</div>
-              <div>
-                <h3>Cabeçalho de cada pane</h3>
-                <p>O split começa com a sessão atual no lado esquerdo e o lado direito vazio. No cabeçalho de cada pane:</p>
-                <ul>
-                  <li>clique no título da sessão para abrir o seletor e escolher outra sessão do mesmo servidor — inclusive uma de outro projeto ou pasta;</li>
-                  <li>use o botão <code>+</code> para criar uma sessão nova na pasta daquele pane. Se o pane estiver vazio, ele usa a pasta do outro lado.</li>
-                </ul>
-                <p style="margin-top: 10px">
-                  Trocar a sessão de um pane não altera a do outro: cada lado guarda a sua. Abrir uma sessão filha ou
-                  subagent troca a sessão no <strong>pane focado</strong>, sem mexer no outro — o mesmo vale para abrir
-                  pai, fork, voz e sidebar.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2>3. Ajustar a divisória</h2>
-          <div class="steps">
-            <div class="card">
-              <div class="card-icon">↔</div>
-              <div>
-                <h3>Arraste ou dê duplo clique</h3>
-                <p>
-                  Arraste a divisória e os panes <strong>realmente mudam de largura</strong>: o esquerdo ocupa a fração
-                  <code>ratio</code> e o direito <code>1 - ratio</code>, então 50/50 vira 60/40 (ou outra proporção) à
-                  medida que você arrasta. Um duplo clique na divisória restaura 50/50.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2>4. Fechar</h2>
-          <div class="steps">
-            <div class="card">
-              <div class="card-icon">×</div>
-              <div>
-                <h3>Um pane ou o split inteiro</h3>
-                <p>
-                  Cada pane tem um botão de fechar no próprio cabeçalho. Você também pode usar o botão da barra de
-                  título ou <code>Close split view</code> na paleta de comandos. Ao fechar um pane, o outro volta a
-                  ocupar a janela inteira.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2>O que persiste</h2>
-          <div class="steps">
-            <div class="card">
-              <div class="card-icon">↻</div>
-              <div>
-                <p>
-                  O layout — sessões de cada lado, pane em foco e largura da divisória (<code>ratio</code> de um lado,
-                  <code>1 - ratio</code> do outro) — é salvo e volta depois de recarregar a janela. Se uma sessão salva
-                  tiver sido apagada, aquele pane volta a ficar vazio.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2>Limites</h2>
-          <div class="steps">
-            <div class="card">
-              <div class="card-icon">!</div>
-              <div>
-                <ul>
-                  <li>São dois panes por janela; não há um terceiro.</li>
-                  <li>Os dois panes usam o mesmo servidor: o seletor só mostra sessões desse servidor.</li>
-                  <li>
-                    Em rotas como Configurações, Nova sessão, Início e Automações, a divisória recolhe e a página ocupa
-                    a janela sozinha. Ao voltar para uma sessão, o layout anterior retorna.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
+  <header class="hero hero--small">
+    <div class="hero-inner">
+      <div class="status-badge"><span class="dot" aria-hidden="true"></span><span>guia rápido</span><span class="sep">·</span><span>ao vivo</span></div>
+      <h1 class="wordmark"><span>Split de</span><span>sessões</span></h1>
+      <p class="hero-sub">Duas sessões lado a lado na mesma janela. Cada pane tem sua sessão, pasta e cabeçalho.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="instalar.html"><span data-i18n="nav.install">Como instalar</span></a>
+        <a class="btn btn-ghost" href="documentacao.html"><span data-i18n="nav.docs">Documentação</span> <span aria-hidden="true">↗</span></a>
       </div>
-    </main>
+    </div>
+  </header>
 
-    <footer>
-      <div class="wrap foot">
-        <span>YumiCode — construído sobre o OpenCode.</span>
-        <div class="foot-links">
-          <a href="./index.html">Voltar ao início</a>
-          <a href="https://github.com/Ryanabcraft/YumiCode">GitHub</a>
-        </div>
+  <main class="page-main">
+    <p class="status" data-live="status" hidden></p>
+    <div class="doc-column">
+      <h2 class="section-title">Passo a passo</h2>
+      <div class="steps">
+        <article class="step-card">
+          <h3>1 · Abrir o split</h3>
+          <p>
+            O caminho principal é o botão <strong>sempre visível</strong> na barra de título, ao lado dos controles de aba.
+            O tooltip diz <code>Open in split view</code> com o split fechado e <code>Close split view</code> com ele aberto.
+            Um clique alterna o estado; a dica de onboarding também abre o split.
+          </p>
+          <p>
+            A paleta de comandos (<code>Open in split view</code> / <code>Close split view</code>) e o menu da aba
+            continuam disponíveis como alternativas.
+          </p>
+        </article>
+        <article class="step-card">
+          <h3>2 · Escolher a sessão de cada lado</h3>
+          <p>O split começa com a sessão atual no lado esquerdo e o lado direito vazio. No cabeçalho de cada pane:</p>
+          <ul>
+            <li>clique no título da sessão para abrir o seletor e escolher outra sessão do mesmo servidor — inclusive de outro projeto ou pasta;</li>
+            <li>use o botão <code>+</code> para criar uma sessão nova na pasta daquele pane. Se ele estiver vazio, usa a pasta do outro lado.</li>
+          </ul>
+          <p>
+            Trocar a sessão de um pane não altera a do outro. Abrir uma sessão filha ou subagent troca a sessão no
+            <strong>pane focado</strong>, sem mexer no outro — o mesmo vale para pai, fork, voz e sidebar.
+          </p>
+        </article>
+        <article class="step-card">
+          <h3>3 · Ajustar a divisória</h3>
+          <p>
+            Arraste a divisória e os panes <strong>realmente mudam de largura</strong>: o esquerdo ocupa a fração
+            <code>ratio</code> e o direito <code>1 - ratio</code>. Assim, 50/50 vira 60/40 (ou outra proporção) à medida
+            que você arrasta. Um duplo clique restaura 50/50.
+          </p>
+        </article>
+        <article class="step-card">
+          <h3>4 · Fechar</h3>
+          <p>
+            Cada pane tem um botão de fechar no próprio cabeçalho. Você também pode usar o botão da barra de título ou
+            <code>Close split view</code> na paleta. Ao fechar um pane, o outro volta a ocupar a janela inteira.
+          </p>
+        </article>
+        <article class="step-card">
+          <h3>5 · O que persiste</h3>
+          <p>
+            O layout — sessões de cada lado, pane em foco e largura da divisória (<code>ratio</code> de um lado,
+            <code>1 - ratio</code> do outro) — é salvo e volta depois de recarregar a janela. Se uma sessão salva tiver
+            sido apagada, aquele pane volta a ficar vazio.
+          </p>
+        </article>
+        <article class="step-card">
+          <h3>6 · Limites</h3>
+          <ul>
+            <li>São dois panes por janela; não há um terceiro.</li>
+            <li>Os dois panes usam o mesmo servidor: o seletor só mostra sessões desse servidor.</li>
+            <li>
+              Em rotas como Configurações, Nova sessão, Início e Automações, a divisória recolhe e a página ocupa a
+              janela sozinha. Ao voltar para uma sessão, o layout anterior retorna.
+            </li>
+          </ul>
+        </article>
       </div>
-    </footer>
+    </div>
+  </main>
 
-    <script>
-      const header = document.querySelector("header");
-      const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
-      onScroll();
-      addEventListener("scroll", onScroll, { passive: true });
-    </script>
-  </body>
+  <footer class="footer">
+    <p>Dados sincronizados em <time data-live="updated">aguardando primeira sincronização</time>. <a href="index.html" data-i18n="nav.home">Início</a> · <a href="instalar.html" data-i18n="nav.install">Como instalar</a> · <a href="documentacao.html" data-i18n="nav.docs">Documentação</a> · <a href="contribuidores.html" data-i18n="nav.contributors">Contribuidores</a> · <a href="split.html" data-i18n="nav.split">Split / Tutorial</a></p>
+  </footer>
+
+  <script src="./i18n.js"></script>
+  <script type="module" src="assets/app.mjs"></script>
+</body>
 </html>

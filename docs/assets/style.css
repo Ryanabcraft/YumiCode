@@ -286,6 +286,17 @@ main { padding-top: clamp(2.5rem, 6vw, 5rem); }
 .commit h3 { color: #fff; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
 .commit time { color: var(--muted); font-size: 12px; text-align: right; }
 
+/* Cards de tutorial */
+.steps { display: grid; gap: 1rem; }
+.step-card { padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.03); }
+.step-card h3 { margin-bottom: 0.6rem; color: #fff; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
+.step-card p, .step-card li { color: var(--muted); font-size: 14px; }
+.step-card p + p, .step-card ul { margin-top: 0.6rem; }
+.step-card ul { padding-left: 1.2rem; }
+.step-card li + li { margin-top: 0.4rem; }
+.step-card strong { color: #fff; }
+.step-card code { color: var(--accent); font-family: var(--mono); font-size: 12px; }
+
 /* Páginas de leitura */
 .page-main { max-width: 68rem; margin: 0 auto; padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) clamp(3rem, 6vw, 5rem); }
 .doc-column { max-width: 52rem; margin: 0 auto; }
