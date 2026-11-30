@@ -1,945 +1,163 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>YumiCode — o OpenCode com bypass embutido</title>
-    <meta
-      name="description"
-      content="YumiCode é o OpenCode Desktop com bypass WARP embutido, 47 temas e 47 idiomas. Baixe o instalador do Windows e receba atualizações automáticas."
-    />
-    <meta name="theme-color" content="#05040a" />
-    <link rel="icon" href="./yumicode-mark.png" type="image/png" />
-    <link rel="apple-touch-icon" href="./yumicode-mark.png" />
-    <meta property="og:title" content="YumiCode" />
-    <meta property="og:description" content="O OpenCode Desktop com bypass WARP embutido." />
-    <meta property="og:image" content="./yumicode-mark.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #05040a;
-        --sky: radial-gradient(70% 55% at 50% 12%, #191733 0%, transparent 70%), linear-gradient(#0c0b17, #05040a);
-        --panel: #0d0c16;
-        --surface: linear-gradient(#ffffff09, #ffffff03);
-        --line: #ffffff14;
-        --line-soft: #ffffff0f;
-        --text: #ffffffe6;
-        --muted: #ffffff8c;
-        --accent: #ffffff;
-        --accent-glow: #beb4ff73;
-        --ok: #00d294;
-        --warn: #ffb224;
-        --radius: 12px;
-        --radius-window: 16px;
-        --radius-panel: 22px;
-        --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-        --mono: "Geist Mono", ui-monospace, monospace;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        background: var(--bg);
-      }
-
-      body {
-        margin: 0;
-        background-color: var(--bg);
-        background-image: var(--sky);
-        background-attachment: fixed;
-        color: var(--text);
-        font-family: var(--sans);
-        font-size: 16px;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      /* Soft violet sky layers, drifting slowly behind everything. */
-      body::before {
-        content: "";
-        position: fixed;
-        inset: -25%;
-        z-index: 0;
-        pointer-events: none;
-        background:
-          radial-gradient(32% 26% at 22% 16%, #5b46c42b, transparent 70%),
-          radial-gradient(30% 24% at 78% 9%, #8968ff24, transparent 70%);
-        animation: sky-drift 28s ease-in-out infinite alternate;
-      }
-
-      @keyframes sky-drift {
-        from {
-          transform: translate3d(-3%, -1%, 0) scale(1);
-        }
-        to {
-          transform: translate3d(4%, 2%, 0) scale(1.08);
-        }
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      :focus-visible {
-        outline: 2px solid #ffffffd9;
-        outline-offset: 3px;
-        border-radius: 4px;
-      }
-
-      .wrap {
-        width: min(1152px, calc(100% - 48px));
-        margin-inline: auto;
-      }
-
-      header,
-      main,
-      footer {
-        position: relative;
-        z-index: 1;
-      }
-
-      /* ---------- header ---------- */
-
-      header {
-        position: fixed;
-        top: 0;
-        right: 0;
-        left: 0;
-        z-index: 20;
-        height: 64px;
-        background: transparent;
-        border-bottom: 1px solid transparent;
-        transition: background 300ms ease, border-color 300ms ease;
-      }
-
-      header.scrolled {
-        background: #07060de6;
-        border-bottom-color: var(--line-soft);
-        backdrop-filter: blur(12px);
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        max-width: 1152px;
-        height: 64px;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-      }
-
-      .brand img {
-        width: 26px;
-        height: 26px;
-        border-radius: 7px;
-        filter: brightness(0) invert(1);
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 14px;
-        color: var(--muted);
-      }
-
-      .nav-links a {
-        padding: 7px 12px;
-        border-radius: 999px;
-        transition: background 200ms ease, color 200ms ease;
-      }
-
-      .nav-links a:hover {
-        color: var(--text);
-        background: #ffffff0f;
-      }
-
-      .nav-links a[aria-current="page"] {
-        color: var(--text);
-        background: #ffffff14;
-      }
-
-      @media (max-width: 860px) {
-        .nav-links {
-          display: none;
-        }
-      }
-
-      /* ---------- hero ---------- */
-
-      .hero {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        min-height: 100svh;
-        min-height: 600px;
-        padding: max(6.5rem, 15svh) 1rem 6rem;
-        overflow: hidden;
-        text-align: center;
-      }
-
-      .hero .wrap {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        height: 28px;
-        padding: 0 12px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: #ffffff08;
-        font: 11px var(--mono);
-        color: var(--muted);
-      }
-
-      .dot {
-        position: relative;
-        width: 6px;
-        height: 6px;
-        border-radius: 999px;
-        background: var(--ok);
-        box-shadow: 0 0 0 3px rgba(0, 212, 148, 0.15);
-        animation: ping 2s ease-out infinite;
-      }
-
-      @keyframes ping {
-        0% {
-          box-shadow: 0 0 0 0 rgba(0, 212, 148, 0.45);
-        }
-        70%,
-        100% {
-          box-shadow: 0 0 0 7px rgba(0, 212, 148, 0);
-        }
-      }
-
-      h1 {
-        margin: 22px 0 0;
-        font-size: clamp(5.25rem, 17vw, 10.5rem);
-        font-weight: 700;
-        letter-spacing: -0.065em;
-        line-height: 0.86;
-        background: linear-gradient(#fff 35%, #cbc6e6 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        animation: rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      }
-
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(18px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-
-      .lede {
-        max-width: 56ch;
-        margin: 28px 0 0;
-        color: var(--muted);
-        font-size: 15px;
-      }
-
-      @media (min-width: 640px) {
-        .lede {
-          font-size: 18px;
-        }
-      }
-
-      .cta-row {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        margin-top: 32px;
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        height: 46px;
-        padding: 0 20px;
-        border: 1px solid transparent;
-        border-radius: var(--radius);
-        font-size: 14px;
-        font-weight: 550;
-        transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
-      }
-
-      .button:active {
-        transform: translateY(1px);
-      }
-
-      .button-primary {
-        background: var(--accent);
-        color: #07060d;
-        box-shadow: 0 8px 30px -10px var(--accent-glow);
-      }
-
-      .button-primary:hover {
-        background: #eceaf6;
-      }
-
-      .button-ghost {
-        background: #ffffff0a;
-        border-color: #ffffff1f;
-        color: var(--text);
-      }
-
-      .button-ghost:hover {
-        background: #ffffff14;
-      }
-
-      .meta {
-        margin-top: 20px;
-        font: 12px var(--mono);
-        color: var(--muted);
-      }
-
-      .meta code {
-        color: var(--text);
-      }
-
-      /* ---------- app window mock ---------- */
-
-      .window-shell {
-        width: 100%;
-        max-width: 1100px;
-        margin-top: clamp(2.5rem, 8svh, 5rem);
-        padding: 1px;
-        border-radius: var(--radius-window);
-        background: linear-gradient(#ffffff29, #ffffff0a 55%, transparent);
-        box-shadow: 0 -30px 120px -40px #9687ff47, 0 40px 100px -20px #000c;
-        mask-image: linear-gradient(#000 0% 45%, transparent 92%);
-        -webkit-mask-image: linear-gradient(#000 0% 45%, transparent 92%);
-      }
-
-      .window {
-        overflow: hidden;
-        border: 1px solid var(--line-soft);
-        border-radius: 15px;
-        background: linear-gradient(#0f0e19, #0a0912);
-        text-align: left;
-      }
-
-      .window-bar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        height: 52px;
-        padding: 0 16px;
-        border-bottom: 1px solid var(--line-soft);
-        background: #0d0c16;
-      }
-
-      .window-logo {
-        width: 20px;
-        height: 20px;
-        border-radius: 6px;
-        filter: brightness(0) invert(1);
-      }
-
-      .window-bar .title {
-        font-size: 13px;
-        font-weight: 550;
-        white-space: nowrap;
-      }
-
-      .tools {
-        display: flex;
-        gap: 4px;
-        margin-inline: auto;
-        padding: 4px;
-        border: 1px solid var(--line-soft);
-        border-radius: 999px;
-        background: #ffffff08;
-      }
-
-      .tools i {
-        display: grid;
-        place-items: center;
-        width: 26px;
-        height: 22px;
-        border-radius: 999px;
-        background: #ffffff0f;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 11px;
-        font-style: normal;
-      }
-
-      .window-content {
-        display: grid;
-        grid-template-columns: 236px 1fr;
-        min-height: 320px;
-      }
-
-      .sidebar {
-        padding: 18px 14px;
-        border-right: 1px solid var(--line-soft);
-        background: #ffffff03;
-      }
-
-      .sidebar .label {
-        margin: 0 0 14px 10px;
-        color: #a1a1aa;
-        font: 11px var(--mono);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .sidebar .item {
-        margin-bottom: 4px;
-        padding: 8px 10px;
-        border-radius: 8px;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 12px;
-      }
-
-      .sidebar .item.active {
-        background: #ffffff0f;
-        color: var(--text);
-      }
-
-      .window-body {
-        align-self: start;
-        padding: 20px 22px;
-        font: 13px/1.9 var(--mono);
-      }
-
-      .row {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 5px 0;
-      }
-
-      .row + .row {
-        border-top: 1px solid var(--line-soft);
-      }
-
-      .k,
-      .v {
-        color: var(--muted);
-      }
-
-      .v {
-        text-align: right;
-      }
-
-      .ok {
-        color: var(--ok);
-      }
-
-      .warp {
-        color: #c9c2ff;
-      }
-
-      @media (max-width: 720px) {
-        .window-content {
-          grid-template-columns: 1fr;
-        }
-        .sidebar,
-        .tools {
-          display: none;
-        }
-      }
-
-      /* ---------- floating nav ---------- */
-
-      .float-nav {
-        position: absolute;
-        bottom: 1.25rem;
-        left: 50%;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 4px;
-        padding: 5px;
-        border: 1px solid var(--line-soft);
-        border-radius: 999px;
-        background: #0d0c16cc;
-        backdrop-filter: blur(12px);
-        box-shadow: 0 10px 40px -20px #000;
-        transform: translateX(-50%);
-      }
-
-      .float-nav a {
-        padding: 6px 12px;
-        border-radius: 999px;
-        color: #ffffff73;
-        font-size: 13px;
-        transition: background 200ms ease, color 200ms ease;
-      }
-
-      .float-nav a:hover {
-        background: #ffffff0f;
-        color: var(--text);
-      }
-
-      /* ---------- sections ---------- */
-
-      section {
-        padding: 88px 0;
-        scroll-margin-top: 80px;
-      }
-
-      .section-head {
-        max-width: 62ch;
-        margin-bottom: 36px;
-      }
-
-      .eyebrow-section {
-        display: block;
-        margin-bottom: 14px;
-        color: #a1a1aa;
-        font: 11px var(--mono);
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-      }
-
-      h2 {
-        margin: 0 0 12px;
-        font-size: clamp(2.1rem, 4vw, 3rem);
-        font-weight: 600;
-        letter-spacing: -0.03em;
-        line-height: 1.08;
-      }
-
-      .section-head p {
-        margin: 0;
-        color: var(--muted);
-      }
-
-      .cards,
-      .chain {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-
-      @media (max-width: 900px) {
-        .cards {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-
-      @media (max-width: 780px) {
-        .chain {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 620px) {
-        .cards {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .card,
-      .hop {
-        padding: 20px;
-        border: 1px solid var(--line-soft);
-        border-radius: var(--radius-window);
-        background: var(--surface);
-        box-shadow: inset 0 1px #ffffff0d;
-        transition: border-color 200ms ease, transform 200ms ease;
-      }
-
-      .card:hover,
-      .hop:hover {
-        border-color: #ffffff2e;
-        transform: translateY(-2px);
-      }
-
-      .card-icon {
-        display: grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        margin-bottom: 16px;
-        border-radius: 9px;
-        background: #ffffff0a;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 15px;
-      }
-
-      .card h3 {
-        margin: 0 0 8px;
-        font-size: 15.5px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-      }
-
-      .card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 14px;
-      }
-
-      .hop small {
-        color: #a1a1aa;
-        font: 11px var(--mono);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .hop strong {
-        display: block;
-        margin: 8px 0 4px;
-        color: var(--text);
-        font-family: var(--mono);
-        font-size: 15px;
-      }
-
-      .hop p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 13.5px;
-      }
-
-      /* ---------- download ---------- */
-
-      .download {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 32px;
-        align-items: center;
-        padding: 44px;
-        border: 1px solid #ffffff17;
-        border-radius: var(--radius-panel);
-        background: #0d0c16eb;
-        box-shadow: 0 30px 80px -20px #000c;
-      }
-
-      @media (max-width: 780px) {
-        .download {
-          grid-template-columns: 1fr;
-          padding: 30px;
-        }
-      }
-
-      .download h2 {
-        margin-bottom: 10px;
-      }
-
-      .download p {
-        margin: 0;
-        color: var(--muted);
-      }
-
-      .download .button {
-        height: 52px;
-        padding: 0 26px;
-        font-size: 16px;
-      }
-
-      .platforms {
-        margin-top: 16px;
-        font: 12px var(--mono);
-        color: var(--muted);
-      }
-
-      footer {
-        padding: 32px 0 48px;
-        border-top: 1px solid var(--line-soft);
-        color: var(--muted);
-        font-size: 13.5px;
-      }
-
-      .foot {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .foot a:hover {
-        color: var(--text);
-      }
-
-      .foot-links {
-        display: flex;
-        gap: 20px;
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="wrap nav">
-        <a class="brand" href="#top">
-          <img src="./yumicode-mark.png" alt="" />
-          <span>YumiCode</span>
-        </a>
-        <nav class="nav-links">
-          <a href="#dentro" data-i18n="nav.inside">O que tem dentro</a>
-          <a href="#bypass" data-i18n="nav.bypass">Bypass</a>
-          <a href="#baixar" data-i18n="nav.download">Baixar</a>
-          <a href="./split.html" data-i18n="nav.split">Split de sessões</a>
-          <a href="https://github.com/Ryanabcraft/YumiCode">GitHub</a>
-        </nav>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YumiCode — o OpenCode com bypass embutido</title>
+  <meta name="description" content="YumiCode é o OpenCode Desktop com bypass WARP embutido, 47 temas e 47 idiomas. Baixe o instalador do Windows e receba atualizações automáticas.">
+  <link rel="icon" href="./yumicode-mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="./yumicode-mark.png" alt="">
+        <span>YumiCode</span>
+      </a>
+      <div class="nav-links">
+        <ul>
+          <li><a href="index.html" aria-current="page"><span data-i18n="nav.home">Início</span></a></li>
+          <li><a href="instalar.html"><span data-i18n="nav.install">Como instalar</span></a></li>
+          <li><a href="documentacao.html"><span data-i18n="nav.docs">Documentação</span></a></li>
+          <li><a href="contribuidores.html"><span data-i18n="nav.contributors">Contribuidores</span></a></li>
+          <li><a href="split.html"><span data-i18n="nav.split">Split / Tutorial</span></a></li>
+        </ul>
       </div>
-    </header>
-
-    <main id="top">
-      <div class="hero">
-        <div class="wrap">
-          <span class="badge"><span class="dot"></span> v<span id="badge-version">—</span> · <span data-i18n="hero.online">Online</span></span>
-          <h1 data-i18n-html="hero.title">YumiCode</h1>
-          <p class="lede" data-i18n="hero.lede">
-            O app completo de desenvolvimento com sessões, terminal, editor e plugins — agora com um túnel
-            WARP que roda antes do servidor subir e gira o endereço sem derrubar nada.
-          </p>
-          <div class="cta-row">
-            <a
-              class="button button-primary"
-              href="https://github.com/Ryanabcraft/YumiCode/releases/latest/download/yumicode-desktop-win-x64.exe"
-            >
-              <span data-i18n="hero.download">Baixar para Windows</span>
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a class="button button-ghost" href="#dentro" data-i18n="hero.inside">Ver o que tem dentro</a>
-          </div>
-          <p class="meta">
-            versão <code id="version">mais recente</code> · instalador NSIS · <span id="size">~305 MB</span> · <strong id="downloads">—</strong> <span data-i18n="hero.downloads">downloads</span>
-          </p>
-
-          <div class="window-shell">
-            <div class="window">
-              <div class="window-bar">
-                <img class="window-logo" src="./yumicode-mark.png" alt="" />
-                <span class="title">YumiCode</span>
-                <span class="tools" aria-hidden="true"><i>◫</i><i>⌘</i><i>⋯</i></span>
-                <span data-i18n="window.title">yumicode — bypass</span>
-              </div>
-              <div class="window-content">
-                <aside class="sidebar">
-                  <p class="label">Workspace</p>
-                  <div class="item active">◈</div>
-                  <div class="item">◫</div>
-                  <div class="item">⌘</div>
-                </aside>
-                <div class="window-body">
-                  <div class="row"><span class="k" data-i18n="window.server">servidor</span><span class="v">127.0.0.1:40100</span></div>
-                  <div class="row"><span class="k">túnel</span><span class="v ok" data-i18n="window.carry">carregando tráfego</span></div>
-                  <div class="row"><span class="k">exit</span><span class="v">WARP 127.0.0.1:40000</span></div>
-                  <div class="row"><span class="k">egress</span><span class="v warp">2a09:bac5:72a:7af::/64</span></div>
-                  <div class="row"><span class="k">sockets antigos</span><span class="v ok" data-i18n="window.cut">cortados</span></div>
-                  <div class="row"><span class="k">service.json</span><span class="v" data-i18n="window.pointing">apontado</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <nav class="float-nav">
-          <a href="https://github.com/Ryanabcraft/YumiCode/releases" data-i18n="nav.releases">Releases</a>
-          <a href="https://github.com/Ryanabcraft/YumiCode">GitHub</a>
-          <a href="./split.html" data-i18n="nav.splitShort">Split</a>
-          <a href="./split.html" data-i18n="nav.tutorial">Tutorial</a>
-        </nav>
+      <div class="nav-actions">
+        <a class="nav-action" href="https://github.com/Ryanabcraft/YumiCode/releases" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.releases">Releases</span> <span aria-hidden="true">↗</span></a>
       </div>
+    </div>
+  </nav>
 
-      <section id="dentro">
-        <div class="wrap">
-          <div class="section-head">
-            <span class="eyebrow-section" data-i18n="inside.eyebrow">O app</span>
-            <h2 data-i18n="inside.title">O app inteiro, não um invólucro</h2>
-            <p data-i18n="inside.desc">
-              YumiCode é o OpenCode Desktop de verdade — o mesmo motor, a mesma timeline, o mesmo terminal —
-              com a camada de rede que faltava.
-            </p>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="status-badge"><span class="dot" aria-hidden="true"></span><span>código aberto</span><span class="sep">·</span><span>v<span id="badge-version">—</span></span></div>
+      <h1 class="wordmark"><span>Yumi</span><span>Code</span></h1>
+      <p class="hero-sub" data-i18n="hero.lede">O app completo de desenvolvimento com sessões, terminal, editor e plugins — agora com um túnel WARP que roda antes do servidor subir e gira o endereço sem derrubar nada.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/Ryanabcraft/YumiCode/releases/latest/download/yumicode-desktop-win-x64.exe"><span data-i18n="hero.download">Baixar para Windows</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Ryanabcraft/YumiCode/releases" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.releases">Ver releases</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="preview" aria-label="Prévia do bypass do YumiCode">
+    <div class="hero-window">
+      <div class="window-shell">
+        <div class="window-inner">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-tab">yumicode — bypass</span>
+            <span>prévia</span>
           </div>
-
-          <div class="cards">
-            <article class="card">
-              <div class="card-icon">◈</div>
-              <h3 data-i18n="c1.title">Bypass antes do servidor</h3>
-              <p data-i18n="c1.desc">
-                O túnel sobe primeiro e prova que carrega tráfego. Só então o <code>service.json</code> aponta
-                para ele. Se não provar, o app volta para direto em vez de travar.
-              </p>
-            </article>
-            <article class="card">
-              <div class="card-icon">↻</div>
-              <h3 data-i18n="c2.title">Rotação que não deixa socket preso</h3>
-              <p data-i18n="c2.desc">
-                Ao girar o endereço, todo túnel aberto no endereço antigo é cortado. Sem isso o cliente
-                continua respondendo pelo IP que o gateway acabou de recusar.
-              </p>
-            </article>
-            <article class="card">
-              <div class="card-icon">◐</div>
-              <h3 data-i18n="c3.title">47 temas com prévia</h3>
-              <p data-i18n="c3.desc">Escolha na primeira execução olhando as cores de verdade, não um nome numa lista.</p>
-            </article>
-            <article class="card">
-              <div class="card-icon">文</div>
-              <h3 data-i18n="c4.title">47 idiomas</h3>
-              <p data-i18n="c4.desc">Interface, menus nativos e notificações traduzidos, com o nome de cada idioma no próprio idioma.</p>
-            </article>
-            <article class="card">
-              <div class="card-icon">⌘</div>
-              <h3 data-i18n="c5.title">Terminal, editor e navegador</h3>
-              <p data-i18n="c5.desc">Sessões, diffs, LSP, terminal com PTY real e painel de navegador integrado.</p>
-            </article>
-            <article class="card">
-              <div class="card-icon">↓</div>
-              <h3 data-i18n="c6.title">Atualização automática</h3>
-              <p data-i18n="c6.desc">O app checa as releases sozinho e instala a versão mais nova sem você baixar nada de novo.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="bypass">
-        <div class="wrap">
-          <div class="section-head">
-            <span class="eyebrow-section" data-i18n="traffic.eyebrow">Rede</span>
-            <h2 data-i18n="traffic.title">Como o tráfego sai</h2>
-            <p data-i18n="traffic.desc">Três saltos, todos em loopback. O servidor nunca fala direto com o WARP.</p>
-          </div>
-
-          <div class="chain">
-            <div class="hop">
-              <small data-i18n="hop1.label">1 · cliente</small>
-              <strong>127.0.0.1:40100</strong>
-              <p data-i18n="hop1.desc">O servidor aponta para o túnel local, que é estável mesmo quando o exit muda.</p>
+          <div class="window-body">
+            <div class="window-side">
+              <p class="side-title">YumiCode</p>
+              <p>Workspace</p>
+              <p>README</p>
+              <p>Releases</p>
+              <p><a href="split.html">Tutorial</a></p>
             </div>
-            <div class="hop">
-              <small data-i18n="hop2.label">2 · exit</small>
-              <strong>127.0.0.1:40000</strong>
-              <p data-i18n="hop2.desc">O proxy do WARP. É aqui que a chave gira e o endereço IPv6 muda.</p>
-            </div>
-            <div class="hop">
-              <small data-i18n="hop3.label">3 · rede</small>
-              <strong>WARP</strong>
-              <p data-i18n="hop3.desc">A saída real. O app confere o endereço antes de dizer que o bypass está ligado.</p>
+            <div class="window-main">
+              <p><span class="prompt">PS&gt;</span> yumicode</p>
+              <p>servidor&nbsp;&nbsp;: <span class="value">127.0.0.1:40100</span></p>
+              <p>túnel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span class="value" data-i18n="window.carry">carregando tráfego</span></p>
+              <p>exit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span class="value">WARP 127.0.0.1:40000</span></p>
+              <p>egress&nbsp;&nbsp;&nbsp;: <span class="value">2a09:bac5:72a:7af::/64</span></p>
+              <p class="ok">Verificação OK. Servidor atrás do túnel.</p>
+              <p class="window-console">A janela mostra o estado do bypass antes do servidor subir.</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="baixar">
-        <div class="wrap">
-          <div class="download">
-            <div>
-              <span class="eyebrow-section" data-i18n="download.eyebrow">Download</span>
-              <h2 data-i18n="download.title">Baixe a versão mais recente</h2>
-              <p data-i18n="download.desc">
-                Um clique no instalador. As próximas atualizações chegam sozinhas pelo próprio app — este
-                link sempre entrega a última release.
-              </p>
-              <p class="platforms" data-i18n="download.platforms">Windows 10/11 · x64 · sem conta, sem chave</p>
-            </div>
-            <a
-              class="button button-primary"
-              href="https://github.com/Ryanabcraft/YumiCode/releases/latest/download/yumicode-desktop-win-x64.exe"
-            >
-              <span data-i18n="download.button">Baixar instalador</span>
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap foot">
-        <span data-i18n="footer.text">YumiCode — construído sobre o OpenCode.</span>
-        <div class="foot-links">
-          <a href="https://github.com/Ryanabcraft/YumiCode/releases">Releases</a>
-          <a href="https://github.com/Ryanabcraft/YumiCode">GitHub</a>
         </div>
       </div>
-    </footer>
+    </div>
+  </section>
 
-    <script src="./i18n.js"></script>
-    <script>
-      // The download link always points at the newest release; this only labels it.
-      const header = document.querySelector("header");
-      const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
-      onScroll();
-      addEventListener("scroll", onScroll, { passive: true });
+  <main>
+    <p class="status" data-live="status" hidden></p>
 
-      fetch("https://api.github.com/repos/Ryanabcraft/YumiCode/releases/latest")
-        .then((response) => (response.ok ? response.json() : null))
-        .then((release) => {
-          if (!release || !release.tag_name) return;
-          const version = release.tag_name.replace(/^v/, "");
-          document.getElementById("version").textContent = version;
-          document.getElementById("badge-version").textContent = version;
+    <div class="live">
+      <div class="stat"><span data-i18n="hero.version">Versão</span><b id="version">—</b></div>
+      <div class="stat"><span data-i18n="hero.downloads">downloads</span><b id="downloads">—</b></div>
+      <div class="stat"><span data-i18n="hero.size">Tamanho</span><b id="size">—</b></div>
+    </div>
 
-          // The installer's own size, so the label never drifts from what the button downloads.
-          const asset = (release.assets || []).find((item) => item.name === "yumicode-desktop-win-x64.exe");
-          if (!asset || !asset.size) return;
-          document.getElementById("size").textContent = `~${Math.round(asset.size / 1e6)} MB`;
-        })
-        .catch(() => undefined);
+    <section class="section">
+      <h2 class="section-title" data-i18n="section.what">O que é</h2>
+      <div class="prose">
+        <p><strong>Código aberto.</strong> Os fontes ficam no repositório. Qualquer pessoa pode ler, sugerir mudanças e contribuir.</p>
+        <p><strong>Bypass embutido.</strong> <span data-i18n="c1.desc">O túnel sobe primeiro e prova que carrega tráfego. Só então o service.json aponta para ele. Se não provar, o app volta para direto em vez de travar.</span></p>
+        <p><strong>Atualizações automáticas.</strong> <span data-i18n="c6.desc">O app checa as releases sozinho e instala a versão mais nova sem você baixar nada de novo.</span></p>
+      </div>
+    </section>
 
-      // GitHub counts each installer download; summing every release gives the site's total.
-      fetch("https://api.github.com/repos/Ryanabcraft/YumiCode/releases?per_page=100")
-        .then((response) => (response.ok ? response.json() : null))
-        .then((releases) => {
-          if (!Array.isArray(releases)) return;
-          const total = releases.reduce(
-            (sum, release) =>
-              sum +
-              (release.assets || [])
-                .filter((item) => item.name === "yumicode-desktop-win-x64.exe")
-                .reduce((inner, item) => inner + (Number(item.download_count) || 0), 0),
-            0,
-          );
-          // One scale table, so any magnitude formats itself: 999, 1,5k, 2m, 3b, 4t, 5q.
-          const scales = [
-            [1e21, "s"],
-            [1e18, "Q"],
-            [1e15, "q"],
-            [1e12, "t"],
-            [1e9, "b"],
-            [1e6, "m"],
-            [1e3, "k"],
-          ];
-          const scale = scales.find(([floor]) => total >= floor);
-          document.getElementById("downloads").textContent = scale
-            ? `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(total / scale[0])}${scale[1]}`
-            : String(total);
-        })
-        .catch(() => undefined);
-    </script>
-  </body>
+    <section class="section">
+      <h2 class="section-title" data-i18n="section.requirements">Requisitos</h2>
+      <div class="spec-list">
+        <div class="spec-row"><span>Sistema</span><b>Windows 10 ou 11</b></div>
+        <div class="spec-row"><span>Arquitetura</span><b>x64</b></div>
+        <div class="spec-row"><span>Instalação</span><b>Instalador NSIS</b></div>
+        <div class="spec-row"><span>Conta</span><b>Sem conta, sem chave</b></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="section.changes">Últimas mudanças</h2>
+      <div class="tracklist" data-live="commits">Carregando do GitHub…</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Dados sincronizados em <time data-live="updated">aguardando primeira sincronização</time>. <a href="index.html" data-i18n="nav.home">Início</a> · <a href="instalar.html" data-i18n="nav.install">Como instalar</a> · <a href="documentacao.html" data-i18n="nav.docs">Documentação</a> · <a href="contribuidores.html" data-i18n="nav.contributors">Contribuidores</a> · <a href="split.html" data-i18n="nav.split">Split / Tutorial</a></p>
+  </footer>
+
+  <script src="./i18n.js"></script>
+  <script type="module" src="assets/app.mjs"></script>
+  <script>
+    // O link de download sempre aponta para a release mais recente; isto só rotula os dados.
+    fetch("https://api.github.com/repos/Ryanabcraft/YumiCode/releases/latest")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((release) => {
+        if (!release || !release.tag_name) return;
+        const version = release.tag_name.replace(/^v/, "");
+        document.getElementById("version").textContent = version;
+        document.getElementById("badge-version").textContent = version;
+
+        const asset = (release.assets || []).find((item) => item.name === "yumicode-desktop-win-x64.exe");
+        if (!asset || !asset.size) return;
+        document.getElementById("size").textContent = `~${Math.round(asset.size / 1e6)} MB`;
+      })
+      .catch(() => undefined);
+
+    // GitHub conta cada download; somar todas as releases dá o total do site.
+    fetch("https://api.github.com/repos/Ryanabcraft/YumiCode/releases?per_page=100")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((releases) => {
+        if (!Array.isArray(releases)) return;
+        const total = releases.reduce(
+          (sum, release) =>
+            sum +
+            (release.assets || [])
+              .filter((item) => item.name === "yumicode-desktop-win-x64.exe")
+              .reduce((inner, item) => inner + (Number(item.download_count) || 0), 0),
+          0,
+        );
+        const scales = [
+          [1e21, "s"],
+          [1e18, "Q"],
+          [1e15, "q"],
+          [1e12, "t"],
+          [1e9, "b"],
+          [1e6, "m"],
+          [1e3, "k"],
+        ];
+        const scale = scales.find(([floor]) => total >= floor);
+        document.getElementById("downloads").textContent = scale
+          ? `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(total / scale[0])}${scale[1]}`
+          : String(total);
+      })
+      .catch(() => undefined);
+  </script>
+</body>
 </html>

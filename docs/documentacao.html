@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YumiCode — Documentação</title>
+  <meta name="description" content="Documentação do YumiCode, direto dos arquivos Markdown do repositório.">
+  <link rel="icon" href="./yumicode-mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="documentacao">
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="./yumicode-mark.png" alt="">
+        <span>YumiCode</span>
+      </a>
+      <div class="nav-links">
+        <ul>
+          <li><a href="index.html"><span data-i18n="nav.home">Início</span></a></li>
+          <li><a href="instalar.html"><span data-i18n="nav.install">Como instalar</span></a></li>
+          <li><a href="documentacao.html" aria-current="page"><span data-i18n="nav.docs">Documentação</span></a></li>
+          <li><a href="contribuidores.html"><span data-i18n="nav.contributors">Contribuidores</span></a></li>
+          <li><a href="split.html"><span data-i18n="nav.split">Split / Tutorial</span></a></li>
+        </ul>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-action" href="https://github.com/Ryanabcraft/YumiCode/releases" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.releases">Releases</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero hero--small">
+    <div class="hero-inner">
+      <div class="status-badge"><span class="dot" aria-hidden="true"></span><span>arquivos do projeto</span><span class="sep">·</span><span>ao vivo</span></div>
+      <h1 class="wordmark"><span>Documentação</span></h1>
+      <p class="hero-sub">Escolha um documento no índice. O conteúdo vem direto do repositório.</p>
+    </div>
+  </header>
+
+  <main class="page-main docs-layout">
+    <p class="status" data-live="status" hidden></p>
+    <div class="doc-index">
+      <h2 class="section-title">Documentos</h2>
+      <div class="doc-list" data-live="docs-list">Carregando lista…</div>
+    </div>
+    <article class="doc-body" data-live="doc-body">Carregando documento…</article>
+  </main>
+
+  <footer class="footer">
+    <p>Dados sincronizados em <time data-live="updated">aguardando primeira sincronização</time>. <a href="index.html" data-i18n="nav.home">Início</a> · <a href="instalar.html" data-i18n="nav.install">Como instalar</a> · <a href="contribuidores.html" data-i18n="nav.contributors">Contribuidores</a> · <a href="split.html" data-i18n="nav.split">Split / Tutorial</a></p>
+  </footer>
+
+  <script src="./i18n.js"></script>
+  <script type="module" src="assets/app.mjs"></script>
+</body>
+</html>

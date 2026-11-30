@@ -26,7 +26,10 @@
       "hop3.label": "3 · network", "hop3.desc": "The real exit. The app checks the address before saying the bypass is on.",
       "download.eyebrow": "Download", "download.title": "Download the latest version", "download.desc": "One click on the installer. Future updates arrive through the app itself — this link always serves the latest release.",
       "download.platforms": "Windows 10/11 · x64 · no account, no key", "download.button": "Download installer",
-      "footer.text": "YumiCode — built on OpenCode."
+      "footer.text": "YumiCode — built on OpenCode.",
+      "nav.home": "Home", "nav.install": "How to install", "nav.docs": "Documentation", "nav.contributors": "Contributors",
+      "hero.version": "Version", "hero.size": "Size",
+      "section.what": "What it is", "section.requirements": "Requirements", "section.changes": "Recent changes", "section.install": "Installation"
     },
     es: {
       "page.title": "YumiCode - OpenCode con bypass integrado",
@@ -53,7 +56,10 @@
       "hop3.label": "3 · red", "hop3.desc": "La salida real. La app comprueba la dirección antes de decir que el bypass está activo.",
       "download.eyebrow": "Descarga", "download.title": "Descarga la versión más reciente", "download.desc": "Un clic en el instalador. Las próximas actualizaciones llegan por la propia app — este link siempre entrega la última release.",
       "download.platforms": "Windows 10/11 · x64 · sin cuenta, sin clave", "download.button": "Descargar instalador",
-      "footer.text": "YumiCode — construido sobre OpenCode."
+      "footer.text": "YumiCode — construido sobre OpenCode.",
+      "nav.home": "Inicio", "nav.install": "Cómo instalar", "nav.docs": "Documentación", "nav.contributors": "Contribuidores",
+      "hero.version": "Versión", "hero.size": "Tamaño",
+      "section.what": "Qué es", "section.requirements": "Requisitos", "section.changes": "Últimos cambios", "section.install": "Instalación"
     },
     fr: {
       "page.title": "YumiCode - OpenCode avec bypass intégré",
@@ -80,7 +86,10 @@
       "hop3.label": "3 · réseau", "hop3.desc": "La vraie sortie. L'app vérifie l'adresse avant de dire que le bypass est actif.",
       "download.eyebrow": "Téléchargement", "download.title": "Téléchargez la dernière version", "download.desc": "Un clic sur l'installateur. Les prochaines mises à jour arrivent par l'app elle-même — ce lien sert toujours la dernière release.",
       "download.platforms": "Windows 10/11 · x64 · sans compte, sans clé", "download.button": "Télécharger l'installateur",
-      "footer.text": "YumiCode — construit sur OpenCode."
+      "footer.text": "YumiCode — construit sur OpenCode.",
+      "nav.home": "Accueil", "nav.install": "Comment installer", "nav.docs": "Documentation", "nav.contributors": "Contributeurs",
+      "hero.version": "Version", "hero.size": "Taille",
+      "section.what": "Ce que c'est", "section.requirements": "Configuration requise", "section.changes": "Derniers changements", "section.install": "Installation"
     },
     de: {
       "page.title": "YumiCode - OpenCode mit integriertem Bypass",
@@ -107,7 +116,10 @@
       "hop3.label": "3 · Netz", "hop3.desc": "Der echte Ausgang. Die App prüft die Adresse, bevor sie sagt, dass der Bypass aktiv ist.",
       "download.eyebrow": "Download", "download.title": "Neueste Version herunterladen", "download.desc": "Ein Klick auf den Installer. Künftige Updates kommen über die App selbst — dieser Link liefert immer das neueste Release.",
       "download.platforms": "Windows 10/11 · x64 · kein Konto, kein Schlüssel", "download.button": "Installer herunterladen",
-      "footer.text": "YumiCode — gebaut auf OpenCode."
+      "footer.text": "YumiCode — gebaut auf OpenCode.",
+      "nav.home": "Startseite", "nav.install": "So installieren", "nav.docs": "Dokumentation", "nav.contributors": "Mitwirkende",
+      "hero.version": "Version", "hero.size": "Größe",
+      "section.what": "Was es ist", "section.requirements": "Voraussetzungen", "section.changes": "Letzte Änderungen", "section.install": "Installation"
     }
   }
 
