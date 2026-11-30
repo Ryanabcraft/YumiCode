@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Split de sessões — YumiCode</title>
+    <meta
+      name="description"
+      content="Como abrir duas sessões lado a lado no YumiCode, escolher a sessão de cada pane, ajustar a divisória e fechar o split."
+    />
+    <meta name="theme-color" content="#08090c" />
+    <link rel="icon" href="./yumicode-mark.png" type="image/png" />
+    <meta property="og:title" content="Split de sessões — YumiCode" />
+    <meta property="og:description" content="Duas sessões, uma janela: veja como usar o split de sessões." />
+    <meta property="og:image" content="./yumicode-mark.png" />
+    <style>
+      :root {
+        --bg: #08090c;
+        --panel: #0e0f14;
+        --line: #1e2129;
+        --text: #eef1f6;
+        --muted: #8b93a7;
+        --blue: #3280fe;
+        --blue-soft: #3280fe22;
+        --radius: 14px;
+        --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        width: min(1080px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .brand img {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        image-rendering: pixelated;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover,
+      .nav-links a[aria-current="page"] {
+        color: var(--text);
+      }
+
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
+        }
+      }
+
+      .hero {
+        padding: 72px 0 24px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px 5px 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--panel);
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--blue);
+        box-shadow: 0 0 10px var(--blue);
+      }
+
+      h1 {
+        margin: 22px 0 14px;
+        font-size: clamp(36px, 5vw, 54px);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        font-weight: 650;
+      }
+
+      .lede {
+        max-width: 62ch;
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      main {
+        padding-bottom: 72px;
+      }
+
+      section {
+        margin-top: 48px;
+      }
+
+      h2 {
+        margin: 0 0 16px;
+        font-size: clamp(22px, 3vw, 28px);
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        font-weight: 620;
+      }
+
+      .steps {
+        display: grid;
+        gap: 14px;
+      }
+
+      .card {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        gap: 14px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--panel);
+      }
+
+      .card-icon {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: var(--blue-soft);
+        color: var(--blue);
+        font-family: var(--mono);
+        font-size: 15px;
+      }
+
+      .card h3 {
+        margin: 4px 0 8px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .card p {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      code {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--text);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 32px 0 48px;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .foot a:hover {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="./index.html">
+          <img src="./yumicode-mark.png" alt="" />
+          <span>YumiCode</span>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html#dentro">O que tem dentro</a>
+          <a href="./index.html#bypass">Bypass</a>
+          <a href="./index.html#baixar">Baixar</a>
+          <a href="./split.html" aria-current="page">Split de sessões</a>
+          <a href="https://github.com/Ryanabcraft/YumiCode">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div class="wrap">
+          <span class="eyebrow"><span class="dot"></span> guia rápido</span>
+          <h1>Split de sessões</h1>
+          <p class="lede">Duas sessões lado a lado na mesma janela. Cada lado tem sua própria sessão, pasta e cabeçalho.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <section>
+          <h2>1. Abrir o split</h2>
+          <div class="steps">
+            <div class="card">
+              <div class="card-icon">◫</div>
+              <div>
+                <h3>Botão na barra do app</h3>
+                <p>
+                  Em uma rota de sessão, clique em <strong>Abrir sessão dividida</strong> na barra do app (titlebar), no
+                  grupo de ações da esquerda, ao lado do menu de abas fechadas recentemente. O botão mostra o estado:
+                  abre o split quando ele está fechado e fecha quando está aberto. Fora de uma sessão ele não aparece.
+                </p>
+                <p>
+                  A paleta de comandos também serve: <code>Open in split view</code> abre e <code>Close split view</code> fecha.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>2. Escolher a sessão de cada lado</h2>
+          <div class="steps">
+            <div class="card">
+              <div class="card-icon">⇄</div>
+              <div>
+                <h3>Cabeçalho de cada pane</h3>
+                <p>O split começa com a sessão atual no lado esquerdo e o lado direito vazio. No cabeçalho de cada pane:</p>
+                <ul>
+                  <li>clique no título da sessão para abrir o seletor e escolher outra sessão do mesmo servidor — inclusive uma de outro projeto ou pasta;</li>
+                  <li>use o botão <code>+</code> para criar uma sessão nova na pasta daquele pane. Se o pane estiver vazio, ele usa a pasta do outro lado.</li>
+                </ul>
+                <p style="margin-top: 10px">Trocar a sessão de um pane não altera a do outro: cada lado guarda a sua.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>3. Ajustar a divisória</h2>
+          <div class="steps">
+            <div class="card">
+              <div class="card-icon">↔</div>
+              <div>
+                <h3>Arraste ou dê duplo clique</h3>
+                <p>
+                  Arraste a linha entre os panes para mudar a largura, entre 25% e 75% da janela. Um duplo clique na
+                  divisória volta para 50/50.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>4. Fechar</h2>
+          <div class="steps">
+            <div class="card">
+              <div class="card-icon">×</div>
+              <div>
+                <h3>Um pane ou o split inteiro</h3>
+                <p>
+                  Cada pane tem um botão de fechar no próprio cabeçalho. Você também pode usar
+                  <code>Close split view</code> na paleta de comandos ou o botão da barra. Ao fechar um pane, o outro
+                  volta a ocupar a janela inteira.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>O que persiste</h2>
+          <div class="steps">
+            <div class="card">
+              <div class="card-icon">↻</div>
+              <div>
+                <p>
+                  O layout — sessões de cada lado, pane em foco e largura da divisória — é salvo e volta depois de
+                  recarregar a janela. Se uma sessão salva tiver sido apagada, aquele pane volta a ficar vazio.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Limites</h2>
+          <div class="steps">
+            <div class="card">
+              <div class="card-icon">!</div>
+              <div>
+                <ul>
+                  <li>São dois panes por janela; não há um terceiro.</li>
+                  <li>Os dois panes usam o mesmo servidor: o seletor só mostra sessões desse servidor.</li>
+                  <li>
+                    Em rotas como Configurações, Nova sessão, Início e Automações, a divisória recolhe e a página ocupa
+                    a janela sozinha. Ao voltar para uma sessão, o layout anterior retorna.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>YumiCode — construído sobre o OpenCode.</span>
+        <div class="foot-links">
+          <a href="./index.html">Voltar ao início</a>
+          <a href="https://github.com/Ryanabcraft/YumiCode">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
