@@ -24,10 +24,11 @@ O WARP e o Tor são instalados pelo próprio app na mesma passada de inicializa�
 
 A ordem de fontes do `tor.exe` é:
 
-1. binário embarcado no instalador do YumiCode;
-2. `tor.exe` de uma instalação do GambiarraCode já presente na máquina;
-3. Tor Browser instalado no Windows;
-4. winget (`TorProject.TorBrowser`);
-5. Expert Bundle oficial de `dist.torproject.org`, quando nada acima está disponível.
+1. `tor.exe` de uma instalação do GambiarraCode já presente na máquina;
+2. Tor Browser instalado no Windows;
+3. winget (`TorProject.TorBrowser`);
+4. Expert Bundle oficial de `dist.torproject.org`, quando nada acima está disponível.
+
+O instalador atual do YumiCode leva só o proxy do WARP; o `tor.exe` vem de uma dessas fontes na primeira execução.
 
 O binário fica em `%LOCALAPPDATA%\YumiCode\tor`, com `torrc`, diretório de dados e cookie de controle próprios. A instalação é limitada no tempo, então uma fonte lenta nunca impede o app de abrir.
