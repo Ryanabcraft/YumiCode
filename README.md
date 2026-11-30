@@ -1,6 +1,6 @@
 # YumiCode
 
-O OpenCode Desktop com bypass WARP + Tor embutido.
+O OpenCode Desktop com bypass WARP embutido.
 
 **Baixar:** https://github.com/Ryanabcraft/YumiCode/releases/latest
 

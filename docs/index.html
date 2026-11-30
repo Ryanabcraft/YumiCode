@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>YumiCode — o OpenCode com bypass embutido</title>
-  <meta name="description" content="YumiCode é o OpenCode Desktop com bypass WARP + Tor embutido, 47 temas e 47 idiomas. Baixe o instalador do Windows e receba atualizações automáticas.">
+  <meta name="description" content="YumiCode é o OpenCode Desktop com bypass WARP embutido, 47 temas e 47 idiomas. Baixe o instalador do Windows e receba atualizações automáticas.">
   <link rel="icon" href="./yumicode-mark.png" type="image/png">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -34,7 +34,7 @@
     <div class="hero-inner">
       <div class="status-badge"><span class="dot" aria-hidden="true"></span><span>código aberto</span><span class="sep">·</span><span>v<span id="badge-version">—</span></span></div>
       <h1 class="wordmark"><span>Yumi</span><span>Code</span></h1>
-      <p class="hero-sub" data-i18n="hero.lede">O app completo de desenvolvimento com sessões, terminal, editor e plugins — com um túnel que sai pelo WARP e, quando o bloco acaba, muda para o Tor e continua procurando até achar saída.</p>
+      <p class="hero-sub" data-i18n="hero.lede">O app completo de desenvolvimento com sessões, terminal, editor e plugins — com um túnel WARP que roda antes do servidor subir e gira o endereço sem derrubar nada.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/Ryanabcraft/YumiCode/releases/latest/download/yumicode-desktop-win-x64.exe"><span data-i18n="hero.download">Baixar para Windows</span></a>
         <a class="btn btn-ghost" href="https://github.com/Ryanabcraft/YumiCode/releases" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.releases">Ver releases</span> <span aria-hidden="true">↗</span></a>
@@ -63,10 +63,10 @@
               <p><span class="prompt">PS&gt;</span> yumicode</p>
               <p>servidor&nbsp;&nbsp;: <span class="value">127.0.0.1:40100</span></p>
               <p>túnel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span class="value" data-i18n="window.carry">carregando tráfego</span></p>
-              <p>rotas&nbsp;&nbsp;&nbsp;&nbsp;: <span class="value">WARP 127.0.0.1:40000 · Tor 127.0.0.1:9050</span></p>
+              <p>exit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span class="value">WARP 127.0.0.1:40000</span></p>
               <p>egress&nbsp;&nbsp;&nbsp;: <span class="value">2a09:bac5:72a:7af::/64</span></p>
               <p class="ok">Verificação OK. Servidor atrás do túnel.</p>
-              <p class="window-console">A janela mostra o estado do bypass antes do servidor subir. Sem bloco livre no WARP, o Tor entra na mesma porta, sem reiniciar nada.</p>
+              <p class="window-console">A janela mostra o estado do bypass antes do servidor subir.</p>
             </div>
           </div>
         </div>
@@ -88,7 +88,6 @@
       <div class="prose">
         <p><strong>Código aberto.</strong> Os fontes ficam no repositório. Qualquer pessoa pode ler, sugerir mudanças e contribuir.</p>
         <p><strong>Bypass embutido.</strong> <span data-i18n="c1.desc">O túnel sobe primeiro e prova que carrega tráfego. Só então o service.json aponta para ele. Se não provar, o app volta para direto em vez de travar.</span></p>
-        <p><strong>Bypass infinito.</strong> <span data-i18n="what.bypass">Quando o WARP fica sem bloco /64 livre, o app muda para o Tor, gira circuito com NEWNYM e segue procurando até o gateway responder. Nenhum giro conta como desistência.</span> <a href="documentacao.html" data-i18n="nav.docs">Documentação</a></p>
         <p><strong>Atualizações automáticas.</strong> <span data-i18n="c6.desc">O app checa as releases sozinho e instala a versão mais nova sem você baixar nada de novo.</span></p>
       </div>
     </section>
